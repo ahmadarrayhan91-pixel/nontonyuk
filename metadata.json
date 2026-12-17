@@ -1,0 +1,8 @@
+{
+  "name": "GDRIVEFILM Indonesia",
+  "description": "Akses streaming dan download 500++ film Indonesia Full HD 1080p resmi via Google Drive. Pilihan genre lengkap: Horor, Komedi, Drama, dan Aksi Nusantara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

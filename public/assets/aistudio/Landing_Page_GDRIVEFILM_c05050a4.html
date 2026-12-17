@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDRIVEFILM - 500++ Film Full HD Streaming & Download via Google Drive</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Bebas Neue untuk nuansa bioskop -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        cinema: {
+                            950: '#040814',
+                            900: '#070F24',
+                            800: '#0D1B3E',
+                            700: '#162A5A',
+                        },
+                        gold: {
+                            400: '#FDE047',
+                            500: '#FACC15',
+                            600: '#EAB308',
+                        }
+                    },
+                    boxShadow: {
+                        'gold': '0 0 25px -5px rgba(250, 204, 21, 0.35)',
+                        'gold-lg': '0 0 40px -5px rgba(250, 204, 21, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040814;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Gradient background hero ala poster bioskop */
+        .hero-bg {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 10%, rgba(30, 64, 175, 0.35) 0%, transparent 50%),
+                linear-gradient(180deg, #070F24 0%, #040814 100%);
+        }
+        /* Efek kilau halus pada tombol utama */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            animation: shine 3.5s infinite;
+        }
+        @keyframes shine {
+            0% { left: -75%; }
+            30%, 100% { left: 125%; }
+        }
+        /* Custom scrollbar tipis */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #040814; }
+        ::-webkit-scrollbar-thumb { background: #1E3A8A; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FACC15; }
+    </style>
+</head>
+<body class="pb-24 md:pb-0 antialiased selection:bg-gold-500 selection:text-cinema-950">
+
+    <!-- ================= TOP PROMO BAR (CRO FB ADS) ================= -->
+    <div class="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-cinema-950 text-xs sm:text-sm font-extrabold py-2 px-3 text-center sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span><i class="fa-solid fa-fire text-red-600 mr-1"></i> ORDER VIA WA LEBIH MURAH <span class="font-semibold">(Bebas Biaya Admin Shopee)</span></span>
+            <span class="hidden sm:inline opacity-50">•</span>
+            <span><i class="fa-solid fa-shield-halved mr-1"></i> Garansi Full Akses</span>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="bg-cinema-950/90 backdrop-blur-md border-b border-cinema-800/80 sticky top-[36px] sm:top-[36px] z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-cinema-950 shadow-gold">
+                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                </div>
+                <div class="leading-none">
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider text-white">GDRIVE<span class="text-gold-500">FILM</span></span>
+                    <span class="block text-[9px] font-bold tracking-[0.2em] text-slate-400 uppercase -mt-1">Cinema in Your Drive</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#keunggulan" class="hover:text-gold-400 transition">Keunggulan</a>
+                <a href="#katalog" class="hover:text-gold-400 transition">Katalog Film</a>
+                <a href="#preview" class="hover:text-gold-400 transition">Preview & Bukti</a>
+                <a href="#paket" class="hover:text-gold-400 transition">Harga Paket</a>
+                <a href="#faq" class="hover:text-gold-400 transition">FAQ</a>
+            </nav>
+
+            <!-- CTA Header -->
+            <a href="#paket" class="bg-gold-500 hover:bg-gold-400 text-cinema-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition shadow-gold flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Pilih Paket</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-bg relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-cinema-800/60">
+        <!-- Decorative glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-cinema-800/90 border border-gold-500/40 text-gold-400 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+                        <i class="fa-brands fa-google-drive"></i>
+                        <span>AKSES RESMI VIA GOOGLE DRIVE • INSTAN</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl tracking-wide leading-[1.02] text-white mb-4">
+                        NONTON & DOWNLOAD <span class="text-gold-500">500++ FILM FULL HD</span> TANPA BATAS!
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 mb-6 leading-relaxed">
+                        Kualitas gambar jernih 720p – 1080p Sub Indo, semua genre lengkap (Box Office, Aksi, Horor, Lokal, Anime, Drakor). Sekali bayar, langsung akses sepuasnya di <strong class="text-white">Android, iOS, PC, & Smart TV</strong>.
+                    </p>
+
+                    <!-- Highlight Badges -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 mb-8 text-xs font-semibold">
+                        <span class="bg-cinema-800/80 border border-cinema-700 text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-gold-500"></i> Akses Garansi Full
+                        </span>
+                        <span class="bg-cinema-800/80 border border-cinema-700 text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-gold-500"></i> Tanpa Iklan Mengganggu
+                        </span>
+                        <span class="bg-cinema-800/80 border border-cinema-700 text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-gold-500"></i> Bisa Request Judul
+                        </span>
+                    </div>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+                        <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20tanya%20%2F%20order%20paket%20akses%20500%2B%2B%20film%20(harga%20lebih%20murah%20via%20WA)."
+                           target="_blank" rel="noopener"
+                           class="btn-shine bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold px-6 py-4 rounded-xl shadow-lg flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>ORDER VIA WA (LEBIH MURAH!)</span>
+                        </a>
+                        <a href="#paket"
+                           class="bg-cinema-800 hover:bg-cinema-700 border border-gold-500/50 text-gold-400 font-bold px-6 py-4 rounded-xl flex items-center justify-center gap-2 transition text-sm sm:text-base">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>Lihat Daftar Harga</span>
+                        </a>
+                    </div>
+
+                    <p class="mt-3 text-[11px] sm:text-xs text-slate-400">
+                        <i class="fa-solid fa-lock text-gold-500 mr-1"></i> Aman & Pasti • Proses 1–5 menit setelah konfirmasi
+                    </p>
+                </div>
+
+                <!-- Right Poster Collage -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="grid grid-cols-2 gap-3 p-3 bg-cinema-900/80 border border-cinema-700/80 rounded-2xl shadow-2xl">
+                            <div class="relative rounded-xl overflow-hidden aspect-[3/4] border border-cinema-700 group">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-822wm-mptw256ezx1q6e" alt="Immortal Combat 2026" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x400/0D1B3E/FACC15?text=Immortal+Combat'">
+                                <span class="absolute top-2 left-2 bg-gold-500 text-cinema-950 text-[10px] font-black px-2 py-0.5 rounded">FULL HD</span>
+                            </div>
+                            <div class="relative rounded-xl overflow-hidden aspect-[3/4] border border-cinema-700 group mt-5">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-81zth-mry08x6o9tz447" alt="Spider-Man Brand New Day" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x400/0D1B3E/FACC15?text=Spider-Man+2026'">
+                                <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded">HOT</span>
+                            </div>
+                            <div class="relative rounded-xl overflow-hidden aspect-[3/4] border border-cinema-700 group -mt-5">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztp-mry08x6o5m9sda" alt="The Odyssey 2026" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x400/0D1B3E/FACC15?text=The+Odyssey'">
+                                <span class="absolute top-2 left-2 bg-cinema-950/90 text-gold-400 text-[10px] font-black px-2 py-0.5 rounded border border-gold-500/40">1080P</span>
+                            </div>
+                            <div class="relative rounded-xl overflow-hidden aspect-[3/4] border border-cinema-700 group">
+                                <img src="https://down-id.img.susercontent.com/file/id-11134207-822wr-mp99alr5jcp87c" alt="Agak Laen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x400/0D1B3E/FACC15?text=Agak+Laen'">
+                                <span class="absolute top-2 left-2 bg-gold-500 text-cinema-950 text-[10px] font-black px-2 py-0.5 rounded">LOKAL</span>
+                            </div>
+                        </div>
+                        <!-- Floating Stat Badge -->
+                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-cinema-950 border-2 border-gold-500 text-white px-5 py-2 rounded-full shadow-gold flex items-center gap-2 whitespace-nowrap">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-extrabold">1.200+ Pembeli Puas • Rating 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN UTAMA ================= -->
+    <section id="keunggulan" class="py-14 sm:py-20 bg-cinema-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Kenapa Pilih GDRIVEFILM?</span>
+                <h2 class="font-display text-3xl sm:text-5xl tracking-wide text-white mt-2">SOLUSI NONTON HEMAT, JERNIH & <span class="text-gold-500">ANTI RIBET</span></h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Card 1 -->
+                <div class="bg-cinema-900 border border-cinema-800 hover:border-gold-500/50 rounded-2xl p-5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">500++ Film Full HD</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Koleksi lengkap kualitas jernih 720p – 1080p dengan Subtitle Indonesia rapi.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-cinema-900 border border-cinema-800 hover:border-gold-500/50 rounded-2xl p-5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Download & Streaming</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Bisa langsung tonton online atau download sepuasnya tanpa batas kuota server.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-cinema-900 border border-cinema-800 hover:border-gold-500/50 rounded-2xl p-5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Semua Perangkat</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Support penuh untuk HP Android, iPhone/iOS, Laptop/PC, hingga Smart TV.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-cinema-900 border border-cinema-800 hover:border-gold-500/50 rounded-2xl p-5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Garansi Full Akses</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Akses resmi via Google Drive. Aman, pasti, dan bergaransi selama masa aktif paket.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KATALOG FILM INTERAKTIF ================= -->
+    <section id="katalog" class="py-14 sm:py-20 bg-cinema-900/50 border-y border-cinema-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Daftar Sebagian Koleksi</span>
+                    <h2 class="font-display text-3xl sm:text-5xl tracking-wide text-white mt-1">KATALOG <span class="text-gold-500">FILM PILIHAN</span></h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Cari judul film di bawah atau filter berdasarkan kategori.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="movieSearch" type="text" placeholder="Cari judul film..."
+                           class="w-full bg-cinema-950 border border-cinema-700 focus:border-gold-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-6" id="filterButtons">
+                <button data-filter="all" class="filter-btn bg-gold-500 text-cinema-950 font-bold text-xs px-4 py-2 rounded-full transition">Semua</button>
+                <button data-filter="action" class="filter-btn bg-cinema-800 hover:bg-cinema-700 text-slate-200 font-semibold text-xs px-4 py-2 rounded-full transition">Action / Perang</button>
+                <button data-filter="lokal" class="filter-btn bg-cinema-800 hover:bg-cinema-700 text-slate-200 font-semibold text-xs px-4 py-2 rounded-full transition">Film Lokal</button>
+                <button data-filter="2026" class="filter-btn bg-cinema-800 hover:bg-cinema-700 text-slate-200 font-semibold text-xs px-4 py-2 rounded-full transition">Rilis 2026</button>
+            </div>
+
+            <!-- Movie Grid (rendered by JS) -->
+            <div id="movieGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+            <!-- Info 500++ Lainnya -->
+            <div class="mt-10 bg-gradient-to-r from-cinema-800 to-cinema-900 border border-gold-500/40 rounded-2xl p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold-500/15 text-gold-400 text-xl mb-3">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2">Dan Masih Ada <span class="text-gold-500">500++ Judul Film Lainnya!</span></h3>
+                <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mb-5">
+                    Termasuk <strong>Box Office Terbaru, West Series, Anime, Drakor, hingga Film Lokal</strong>. Tidak menemukan film favoritmu? Tenang, kamu juga <strong class="text-gold-400">bisa request judul</strong> langsung ke admin!
+                </p>
+                <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20tanya%20katalog%20lengkap%20%2F%20request%20judul%20film."
+                   target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-cinema-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Cek Katalog Lengkap / Request Film</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION PREVIEW VIDEO, REELS & GALERI BUKTI ================= -->
+    <section id="preview" class="py-14 sm:py-20 bg-cinema-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- 1. Cinema Video Player Preview -->
+            <div class="mb-16">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Preview Kualitas</span>
+                    <h2 class="font-display text-3xl sm:text-5xl tracking-wide text-white mt-1">CUPLIKAN <span class="text-gold-500">KUALITAS FULL HD</span></h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Klik tombol putar untuk melihat contoh kualitas video & tampilan Google Drive.</p>
+                </div>
+
+                <!-- Video Container (Ganti URL data-video-src sesuai video asli Anda) -->
+                <div class="max-w-4xl mx-auto rounded-2xl overflow-hidden border-2 border-gold-500/40 bg-cinema-900 shadow-2xl relative group">
+                    <div id="videoPreviewBox" class="relative aspect-video bg-black flex items-center justify-center cursor-pointer overflow-hidden">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-822wh-mpsyjl88xekt93" alt="Preview Video" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/1280x720/070F24/FACC15?text=GDRIVEFILM+PREVIEW+FULL+HD'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cinema-950/90 via-cinema-950/20 to-transparent"></div>
+
+                        <!-- Play Button -->
+                        <button onclick="openVideoModal()" aria-label="Putar Cuplikan" class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-500 hover:bg-gold-400 text-cinema-950 flex items-center justify-center shadow-gold-lg transition transform group-hover:scale-110">
+                            <i class="fa-solid fa-play text-2xl sm:text-3xl ml-1"></i>
+                        </button>
+
+                        <!-- Bottom Label -->
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/90">
+                            <span class="bg-cinema-950/80 border border-cinema-700 px-3 py-1 rounded-full font-semibold">
+                                <i class="fa-solid fa-circle-play text-gold-500 mr-1.5"></i>Demo Preview Google Drive 1080p
+                            </span>
+                            <span class="bg-gold-500 text-cinema-950 font-black px-2.5 py-0.5 rounded">SUB INDO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Poster Video / Highlight Reels (9:16) -->
+            <div class="mb-16">
+                <div class="flex items-end justify-between mb-6">
+                    <div>
+                        <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Highlight Reels</span>
+                        <h3 class="font-display text-2xl sm:text-4xl tracking-wide text-white mt-0.5">CUPLIKAN <span class="text-gold-500">SINGKAT 9:16</span></h3>
+                    </div>
+                    <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik poster untuk preview</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                    <!-- Reel 1 -->
+                    <div onclick="openVideoModal('Immortal Combat (2026) - Highlight')" class="relative aspect-[9/16] rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 cursor-pointer group bg-cinema-900">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-822wm-mptw256ezx1q6e" alt="Reel 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-gold-500/90 text-cinema-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="text-[10px] font-bold bg-red-600 text-white px-2 py-0.5 rounded">ACTION</span>
+                            <p class="text-white font-bold text-xs mt-1 line-clamp-1">Immortal Combat (2026)</p>
+                        </div>
+                    </div>
+                    <!-- Reel 2 -->
+                    <div onclick="openVideoModal('Spider-Man: Brand New Day (2026)')" class="relative aspect-[9/16] rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 cursor-pointer group bg-cinema-900">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-81zth-mry08x6o9tz447" alt="Reel 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-gold-500/90 text-cinema-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="text-[10px] font-bold bg-gold-500 text-cinema-950 px-2 py-0.5 rounded">BOX OFFICE</span>
+                            <p class="text-white font-bold text-xs mt-1 line-clamp-1">Spider-Man: Brand New Day</p>
+                        </div>
+                    </div>
+                    <!-- Reel 3 -->
+                    <div onclick="openVideoModal('Sekawan Limo 2: Gunung Klawih (2026)')" class="relative aspect-[9/16] rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 cursor-pointer group bg-cinema-900">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-81zte-mw3u86j1f7d35e" alt="Reel 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-gold-500/90 text-cinema-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="text-[10px] font-bold bg-emerald-500 text-cinema-950 px-2 py-0.5 rounded">LOKAL</span>
+                            <p class="text-white font-bold text-xs mt-1 line-clamp-1">Sekawan Limo 2</p>
+                        </div>
+                    </div>
+                    <!-- Reel 4 -->
+                    <div onclick="openVideoModal('The Odyssey (2026)')" class="relative aspect-[9/16] rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 cursor-pointer group bg-cinema-900">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztp-mry08x6o5m9sda" alt="Reel 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-gold-500/90 text-cinema-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <span class="text-[10px] font-bold bg-blue-600 text-white px-2 py-0.5 rounded">1080P</span>
+                            <p class="text-white font-bold text-xs mt-1 line-clamp-1">The Odyssey (2026)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Galeri Screenshot Bukti (SS Toko & Testimoni Asli) -->
+            <div>
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Terpercaya & Amanah</span>
+                    <h3 class="font-display text-3xl sm:text-5xl tracking-wide text-white mt-1">BUKTI <span class="text-gold-500">TOKO & TESTIMONI</span></h3>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Klik gambar untuk memperbesar (Zoom) agar tulisan chat terbaca jelas.</p>
+                </div>
+
+                <!-- Grid SS (Ganti atribut src dengan screenshot asli toko Shopee & chat WA Anda) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="openLightbox('https://placehold.co/600x900/0D1B3E/FACC15?text=SS+Toko+Shopee%0ARating+4.9%2F5', 'Screenshot Penilaian Toko Shopee')" class="cursor-zoom-in rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 bg-cinema-900 group transition">
+                        <img src="https://placehold.co/600x900/0D1B3E/FACC15?text=SS+Toko+Shopee%0ARating+4.9%2F5" alt="SS Toko Shopee" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-3 flex items-center justify-between text-xs text-slate-300">
+                            <span class="font-semibold">SS Toko Shopee</span>
+                            <i class="fa-solid fa-magnifying-glass-plus text-gold-500"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox('https://placehold.co/600x900/075E54/FFFFFF?text=SS+Testimoni+WA%0AAkses+Langsung+Masuk', 'Testimoni Chat WhatsApp #1')" class="cursor-zoom-in rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 bg-cinema-900 group transition">
+                        <img src="https://placehold.co/600x900/075E54/FFFFFF?text=SS+Testimoni+WA%0AAkses+Langsung+Masuk" alt="Testimoni WA 1" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-3 flex items-center justify-between text-xs text-slate-300">
+                            <span class="font-semibold">Testimoni WA #1</span>
+                            <i class="fa-solid fa-magnifying-glass-plus text-gold-500"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox('https://placehold.co/600x900/075E54/FFFFFF?text=SS+Testimoni+WA%0AKualitas+Jernih+1080p', 'Testimoni Chat WhatsApp #2')" class="cursor-zoom-in rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 bg-cinema-900 group transition">
+                        <img src="https://placehold.co/600x900/075E54/FFFFFF?text=SS+Testimoni+WA%0AKualitas+Jernih+1080p" alt="Testimoni WA 2" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-3 flex items-center justify-between text-xs text-slate-300">
+                            <span class="font-semibold">Testimoni WA #2</span>
+                            <i class="fa-solid fa-magnifying-glass-plus text-gold-500"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox('https://placehold.co/600x900/0D1B3E/38BDF8?text=SS+Folder+GDrive%0A500%2B%2B+Film+Rapi', 'Screenshot Isi Folder Google Drive')" class="cursor-zoom-in rounded-2xl overflow-hidden border border-cinema-700 hover:border-gold-500 bg-cinema-900 group transition">
+                        <img src="https://placehold.co/600x900/0D1B3E/38BDF8?text=SS+Folder+GDrive%0A500%2B%2B+Film+Rapi" alt="SS Folder GDrive" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-3 flex items-center justify-between text-xs text-slate-300">
+                            <span class="font-semibold">Isi Folder GDrive</span>
+                            <i class="fa-solid fa-magnifying-glass-plus text-gold-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PAKET HARGA (SESUAI POSTER) ================= -->
+    <section id="paket" class="py-16 sm:py-24 bg-gradient-to-b from-cinema-900 to-cinema-950 border-t border-cinema-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <span class="inline-block bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-black tracking-[0.15em] uppercase px-3 py-1 rounded-full mb-3">
+                    Promo Spesial Hari Ini
+                </span>
+                <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white">PILIH <span class="text-gold-500">PAKET AKSES</span> ANDA</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2">
+                    💡 <strong class="text-emerald-400">Tips Hemat:</strong> Order lewat <strong class="text-white">WhatsApp lebih murah</strong> karena bebas biaya admin marketplace!
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+
+                <!-- Paket 1: 3 Bulan -->
+                <div class="bg-cinema-900 border border-cinema-700 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-gold-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-extrabold text-white">Paket 3 Bulan</h3>
+                            <span class="bg-cinema-800 text-gold-400 text-[11px] font-bold px-2.5 py-1 rounded-full">Hemat Rp 100rb</span>
+                        </div>
+                        <p class="text-slate-400 text-xs mb-5">Cocok untuk coba-coba akses ratusan film HD.</p>
+
+                        <div class="mb-6 pb-6 border-b border-cinema-800">
+                            <span class="text-slate-400 line-through text-sm font-semibold block">Rp 299.000</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-gold-400 font-bold text-lg">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">199.000</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Akses 500++ Film Full HD</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Streaming & Download Bebas</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Support HP, PC & Smart TV</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Garansi Full 3 Bulan</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20order%20*Paket%203%20Bulan%20Akses%20(Rp%20199.000)*.%20Mohon%20info%20pembayarannya."
+                           target="_blank" rel="noopener"
+                           class="w-full bg-emerald-500 hover:bg-emerald-400 text-cinema-950 font-extrabold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Beli via WA (Lebih Murah!)</span>
+                        </a>
+                        <p class="text-[10px] text-center text-emerald-400 font-semibold">✓ Tanpa biaya admin marketplace</p>
+                        <a href="https://s.shopee.co.id/9pgjGdY0lB" target="_blank" rel="noopener"
+                           class="w-full bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/50 text-orange-400 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Beli via Shopee</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Paket 2: 7 Bulan (BEST SELLER) -->
+                <div class="relative bg-gradient-to-b from-cinema-800 to-cinema-900 border-2 border-gold-500 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-gold-lg transform md:-translate-y-3">
+                    <!-- Best Seller Badge -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-gold-400 to-gold-600 text-cinema-950 text-xs font-black px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                        ⭐ BEST SELLER / PALING LARIS
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <h3 class="text-2xl font-black text-white">Paket 7 Bulan</h3>
+                            <span class="bg-gold-500 text-cinema-950 text-[11px] font-black px-2.5 py-1 rounded-full">Hemat Rp 100rb</span>
+                        </div>
+                        <p class="text-slate-300 text-xs mb-5">Pilihan paling favorit untuk nonton sepuasnya.</p>
+
+                        <div class="mb-6 pb-6 border-b border-cinema-700">
+                            <span class="text-slate-400 line-through text-sm font-semibold block">Rp 699.000</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-gold-400 font-bold text-xl">Rp</span>
+                                <span class="text-5xl font-black text-gold-400 tracking-tight">499.000</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-white mb-7">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold-400"></i> Akses 500++ Film Full HD</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold-400"></i> Update Film Terbaru Rutin</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold-400"></i> Bisa Request Judul Film</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold-400"></i> Support HP, PC & Smart TV</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold-400"></i> Garansi Full 7 Bulan</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20order%20*Paket%207%20Bulan%20Akses%20-%20Best%20Seller%20(Rp%20499.000)*.%20Mohon%20info%20pembayarannya."
+                           target="_blank" rel="noopener"
+                           class="btn-shine w-full bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-cinema-950 font-black text-sm py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Beli via WA (Lebih Murah!)</span>
+                        </a>
+                        <p class="text-[10px] text-center text-emerald-400 font-semibold">✓ Tanpa biaya admin marketplace</p>
+                        <a href="https://s.shopee.co.id/9pgjGdY0lB" target="_blank" rel="noopener"
+                           class="w-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/60 text-orange-300 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Beli via Shopee</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Paket 3: 1 Tahun -->
+                <div class="bg-cinema-900 border border-cinema-700 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-gold-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-extrabold text-white">Paket 1 Tahun</h3>
+                            <span class="bg-emerald-500/20 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-full">Hemat Rp 300rb</span>
+                        </div>
+                        <p class="text-slate-400 text-xs mb-5">Paling hemat! Setara cuma Rp 58rb-an/bulan.</p>
+
+                        <div class="mb-6 pb-6 border-b border-cinema-800">
+                            <span class="text-slate-400 line-through text-sm font-semibold block">Rp 999.000</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-gold-400 font-bold text-lg">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">699.000</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Akses 500++ Film Full HD</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Prioritas Request Judul</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Update Film Terbaru Rutin</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-500"></i> Garansi Full 1 Tahun</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20order%20*Paket%201%20Tahun%20Akses%20-%20Paling%20Hemat%20(Rp%20699.000)*.%20Mohon%20info%20pembayarannya."
+                           target="_blank" rel="noopener"
+                           class="w-full bg-emerald-500 hover:bg-emerald-400 text-cinema-950 font-extrabold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Beli via WA (Lebih Murah!)</span>
+                        </a>
+                        <p class="text-[10px] text-center text-emerald-400 font-semibold">✓ Tanpa biaya admin marketplace</p>
+                        <a href="https://s.shopee.co.id/9pgjGdY0lB" target="_blank" rel="noopener"
+                           class="w-full bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/50 text-orange-400 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Beli via Shopee</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ SINGKAT ================= -->
+    <section id="faq" class="py-14 sm:py-20 bg-cinema-950 border-t border-cinema-800/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-500 text-xs font-black tracking-[0.2em] uppercase">Tanya Jawab</span>
+                <h2 class="font-display text-3xl sm:text-5xl tracking-wide text-white mt-1">PERTANYAAN <span class="text-gold-500">UMUM (FAQ)</span></h2>
+            </div>
+
+            <div class="space-y-3" id="faqContainer">
+                <details class="group bg-cinema-900 border border-cinema-800 rounded-2xl p-5 open:border-gold-500/50 transition">
+                    <summary class="flex items-center justify-between font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+                        <span>Bagaimana cara mengakses film via Google Drive?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-500 text-xs group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">Setelah pembayaran dikonfirmasi, admin akan mengirimkan link akses Google Drive langsung ke email/WhatsApp kamu. Tinggal klik linknya, dan semua folder film siap ditonton atau di-download.</p>
+                </details>
+
+                <details class="group bg-cinema-900 border border-cinema-800 rounded-2xl p-5 open:border-gold-500/50 transition">
+                    <summary class="flex items-center justify-between font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+                        <span>Apakah bisa ditonton di TV, HP, dan Laptop?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-500 text-xs group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">Tentu bisa! Bisa diakses di HP Android, iPhone (iOS), Laptop/PC, tablet, maupun Smart TV melalui browser atau cast layar.</p>
+                </details>
+
+                <details class="group bg-cinema-900 border border-cinema-800 rounded-2xl p-5 open:border-gold-500/50 transition">
+                    <summary class="flex items-center justify-between font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+                        <span>Kenapa beli lewat WhatsApp lebih murah dari Shopee?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-500 text-xs group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">Pembelian lewat Shopee dikenakan biaya admin/layanan marketplace. Jika order langsung via WhatsApp, kamu bebas biaya admin sehingga dapat harga lebih hemat.</p>
+                </details>
+
+                <details class="group bg-cinema-900 border border-cinema-800 rounded-2xl p-5 open:border-gold-500/50 transition">
+                    <summary class="flex items-center justify-between font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+                        <span>Apakah ada garansi jika link bermasalah?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-500 text-xs group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">Ya! Semua paket mendapatkan garansi full selama masa aktif (3 bulan, 7 bulan, atau 1 tahun). Jika ada kendala akses, tim kami siap bantu ganti link secepatnya.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-cinema-900 border-t border-cinema-800 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="font-display text-3xl tracking-wider text-white mb-2">GDRIVE<span class="text-gold-500">FILM</span></div>
+            <p class="text-slate-400 text-xs max-w-md mx-auto mb-5">Platform akses 500++ film Full HD via Google Drive. Aman, praktis, kualitas jernih, dan bergaransi.</p>
+            <div class="flex items-center justify-center gap-4 text-xs text-slate-300 mb-6">
+                <a href="https://wa.me/6285139472830" target="_blank" rel="noopener" class="hover:text-gold-400 transition"><i class="fa-brands fa-whatsapp mr-1 text-emerald-400"></i> +62 851-3947-2830</a>
+                <span>•</span>
+                <a href="https://s.shopee.co.id/9pgjGdY0lB" target="_blank" rel="noopener" class="hover:text-gold-400 transition"><i class="fa-solid fa-bag-shopping mr-1 text-orange-400"></i> Shopee Official</a>
+            </div>
+            <p class="text-[11px] text-slate-500">&copy; 2026 GDRIVEFILM. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING WHATSAPP BUTTON (DESKTOP & TABLET) ================= -->
+    <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20tertarik%20order%20akses%20500%2B%2B%20film."
+       target="_blank" rel="noopener"
+       aria-label="Chat WhatsApp Admin"
+       class="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-cinema-950 font-extrabold text-sm px-5 py-3.5 rounded-full shadow-2xl transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>Chat Admin (WA Lebih Murah)</span>
+    </a>
+
+    <!-- ================= STICKY BOTTOM BAR (MOBILE CRO) ================= -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-cinema-950/95 backdrop-blur-md border-t border-gold-500/40 px-3 py-2.5 shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
+        <div class="grid grid-cols-5 gap-2">
+            <a href="https://wa.me/6285139472830?text=Halo%20Admin%20GDRIVEFILM%2C%20saya%20mau%20order%20via%20WA%20(lebih%20murah)."
+               target="_blank" rel="noopener"
+               class="col-span-3 bg-emerald-500 active:bg-emerald-400 text-cinema-950 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 shadow-lg">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Order WA (Lebih Murah)</span>
+            </a>
+            <a href="https://s.shopee.co.id/9pgjGdY0lB"
+               target="_blank" rel="noopener"
+               class="col-span-2 bg-orange-500 active:bg-orange-400 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Shopee</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= LIGHTBOX MODAL (ZOOM SCREENSHOT BUKTI) ================= -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-sm p-4 flex flex-col items-center justify-center">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cinema-800 text-white flex items-center justify-center text-lg hover:bg-gold-500 hover:text-cinema-950 transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Preview Screenshot" class="max-h-[80vh] max-w-full rounded-xl border border-gold-500/40 shadow-2xl object-contain" onclick="event.stopPropagation()">
+        <p id="lightboxCaption" class="text-white text-sm font-semibold mt-3"></p>
+    </div>
+
+    <!-- ================= VIDEO PREVIEW MODAL ================= -->
+    <div id="videoModal" onclick="closeVideoModal()" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-sm p-4 flex flex-col items-center justify-center">
+        <div class="w-full max-w-3xl bg-cinema-900 border border-gold-500/40 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-cinema-800">
+                <span id="videoModalTitle" class="text-sm font-bold text-white"><i class="fa-solid fa-play text-gold-500 mr-2"></i>Preview Kualitas Full HD</span>
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-cinema-800 text-white hover:bg-gold-500 hover:text-cinema-950 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Ganti div di bawah ini dengan tag <video controls> atau <iframe> YouTube/GDrive asli Anda -->
+            <div class="aspect-video bg-black flex flex-col items-center justify-center text-center p-6">
+                <i class="fa-solid fa-clapperboard text-5xl text-gold-500 mb-3"></i>
+                <p class="text-white font-bold text-base mb-1">Tempat Embed Video Preview / Trailer Asli</p>
+                <p class="text-slate-400 text-xs max-w-md mb-5">Kamu dapat mengganti area ini dengan tag <code>&lt;video src="..." controls&gt;</code> atau <code>&lt;iframe&gt;</code> cuplikan Google Drive / YouTube.</p>
+                <a href="https://wa.me/6285139472830?text=Halo%20Admin%2C%20boleh%20minta%20link%20demo%20kualitas%20video%20GDRIVEFILM%3F"
+                   target="_blank" rel="noopener"
+                   class="bg-emerald-500 hover:bg-emerald-400 text-cinema-950 font-extrabold text-xs px-5 py-2.5 rounded-full flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Minta Demo Video via WA
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT (KATALOG, FILTER, MODAL) ================= -->
+    <script>
+        // Data film asli dari JSON yang diberikan
+        const movies = [
+            {
+                title: "Immortal Combat (2026) Full HD",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-822wm-mptw256ezx1q6e",
+                badge: "FULL HD",
+                tags: ["action", "2026"]
+            },
+            {
+                title: "War Machine (2026) Film Perang Full HD",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-822wh-mpsyjl88xekt93",
+                badge: "FULL HD",
+                tags: ["action", "2026"]
+            },
+            {
+                title: "Agak Laen (2024) & Agak Laen: Menyala Pantiku! (2025) 1080p",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-822wr-mp99alr5jcp87c",
+                badge: "1080P",
+                tags: ["lokal"]
+            },
+            {
+                title: "The Odyssey (2026) 1080p Sub Indo",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-81ztp-mry08x6o5m9sda",
+                badge: "1080P",
+                tags: ["action", "2026"]
+            },
+            {
+                title: "Sekawan Limo 2: Gunung Klawih (2026) 1080p Sub Indo",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-81zte-mw3u86j1f7d35e",
+                badge: "LOKAL",
+                tags: ["lokal", "2026"]
+            },
+            {
+                title: "Spider-Man: Brand New Day (2026) 1080p Sub Indo",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-81zth-mry08x6o9tz447",
+                badge: "HOT",
+                tags: ["action", "2026"]
+            },
+            {
+                title: "Obsession (2026) 1080p Sub Indo",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-81ztc-mrxtgz587vnk13",
+                badge: "1080P",
+                tags: ["2026"]
+            },
+            {
+                title: "Pirates (2005) 720p Sub Indo",
+                img: "https://down-id.img.susercontent.com/file/id-11134207-81ztq-mseatfuqedxmb6",
+                badge: "720P",
+                tags: ["action"]
+            }
+        ];
+
+        const movieGrid = document.getElementById('movieGrid');
+        const movieSearch = document.getElementById('movieSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let activeFilter = 'all';
+
+        // Render kartu film
+        function renderMovies() {
+            const query = movieSearch.value.trim().toLowerCase();
+            const filtered = movies.filter(m => {
+                const matchFilter = activeFilter === 'all' || m.tags.includes(activeFilter);
+                const matchSearch = m.title.toLowerCase().includes(query);
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                movieGrid.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-cinema-900 rounded-2xl border border-cinema-800">
+                        <i class="fa-solid fa-film text-3xl text-gold-500/50 mb-2"></i>
+                        <p class="text-slate-300 text-sm">Film tidak ditemukan di preview singkat. Tenang, masih ada <strong>500++ film lainnya</strong>!</p>
+                    </div>`;
+                return;
+            }
+
+            movieGrid.innerHTML = filtered.map(movie => `
+                <div class="bg-cinema-950 border border-cinema-800 hover:border-gold-500/60 rounded-2xl overflow-hidden group transition flex flex-col">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-cinema-900">
+                        <img src="${movie.img}" alt="${movie.title}" loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/300x400/0D1B3E/FACC15?text=GDRIVEFILM'">
+                        <span class="absolute top-2.5 left-2.5 bg-gold-500 text-cinema-950 text-[10px] font-black px-2 py-0.5 rounded shadow">
+                            ${movie.badge}
+                        </span>
+                    </div>
+                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <h3 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2 mb-3">${movie.title}</h3>
+                        <a href="#paket" class="text-[11px] font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1">
+                            <span>Tonton Sekarang</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Event filter & pencarian
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-cinema-950', 'font-bold');
+                    b.classList.add('bg-cinema-800', 'text-slate-200', 'font-semibold');
+                });
+                btn.classList.remove('bg-cinema-800', 'text-slate-200', 'font-semibold');
+                btn.classList.add('bg-gold-500', 'text-cinema-950', 'font-bold');
+                renderMovies();
+            });
+        });
+
+        movieSearch.addEventListener('input', renderMovies);
+
+        // Fungsi Lightbox Zoom untuk Screenshot Bukti
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Fungsi Video Modal Preview
+        function openVideoModal(title) {
+            const titleEl = document.getElementById('videoModalTitle');
+            titleEl.innerHTML = `<i class="fa-solid fa-play text-gold-500 mr-2"></i>${title || 'Preview Kualitas Full HD'}`;
+            document.getElementById('videoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeVideoModal();
+            }
+        });
+
+        // Inisialisasi awal
+        renderMovies();
+    </script>
+</body>
+</html>
